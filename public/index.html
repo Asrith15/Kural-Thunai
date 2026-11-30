@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6ef">
+  <title>Voice Basket</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a href="/" class="brand"><span class="brand-icon" aria-hidden="true">▤</span><span data-copy="name">Voice Basket</span></a>
+    <div class="languages" role="group" data-label="language">
+      <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-language="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title" data-copy="headline">What can I help with?</h1>
+        <p data-copy="intro">Say what you need to buy or when you want a reminder.</p>
+      </div>
+      <div id="mic-anchor"><button class="mic" id="mic" type="button"><span aria-hidden="true">🎙</span><strong id="mic-label">Tap to talk</strong></button></div>
+      <div class="voice-feedback">
+        <p id="voice-mode"></p>
+        <meter id="mic-meter" min="0" max="1" value="0" data-label="level" hidden></meter>
+        <details><summary data-copy="debug">Voice diagnostics</summary>
+          <dl>
+            <dt data-copy="transcript">Transcript</dt><dd id="debug-transcript"></dd>
+            <dt data-copy="duration">Recording duration</dt><dd id="debug-duration"></dd>
+            <dt data-copy="failure">Failure stage</dt><dd id="debug-failure"></dd>
+          </dl>
+        </details>
+      </div>
+      <div class="conversation">
+        <p id="status" role="status" aria-live="polite"></p>
+        <button class="text-button" id="repeat" type="button" data-copy="repeat" hidden>Hear again</button>
+      </div>
+      <form id="text-form" class="quick-input">
+        <label class="sr-only" for="command" data-copy="typeLabel">Type a request</label>
+        <input type="text" id="command" maxlength="400" data-placeholder="typeLabel" placeholder="Type a request" required autocomplete="off">
+        <button class="secondary" type="submit" data-copy="send">Send</button>
+      </form>
+    </section>
+    <nav class="sections" data-label="sections">
+      <a href="#shopping"><span aria-hidden="true">🛒</span><strong data-copy="shopping">Shopping</strong></a>
+      <a href="#reminders"><span aria-hidden="true">🔔</span><strong data-copy="reminders">Reminders</strong></a>
+    </nav>
+    <section class="panel" id="shopping" aria-labelledby="shopping-title">
+      <header class="panel-header"><h2 id="shopping-title"><span aria-hidden="true">🛒 </span><span data-copy="shopping">Shopping</span></h2>
+        <button class="secondary" id="read-total" type="button"><span aria-hidden="true">🔊</span> <span data-copy="readTotal">Hear total</span></button>
+      </header>
+      <ul class="cards" id="items"></ul>
+      <div class="total"><div><strong data-copy="subtotal">Priced subtotal</strong><p id="missing"></p></div><output id="total" aria-live="polite">₹0</output></div>
+    </section>
+    <section class="panel" id="reminders" aria-labelledby="reminder-title">
+      <header class="panel-header"><h2 id="reminder-title"><span aria-hidden="true">🔔 </span><span data-copy="reminders">Reminders</span></h2>
+        <button class="secondary" id="read-reminders" type="button"><span aria-hidden="true">🔊</span> <span data-copy="readReminders">Hear reminders</span></button>
+      </header>
+      <ul class="cards" id="reminder-list"></ul>
+      <button type="button" class="secondary" id="demo-reminder" data-copy="demoReminder">Try a one-minute water reminder</button>
+      <p class="muted" data-copy="keepOpen">Keep this site open for alarms. Missed reminders appear when you return.</p>
+    </section>
+    <aside class="alarm" id="alarm" hidden aria-labelledby="alarm-title">
+      <div><strong id="alarm-title" data-copy="alarmTitle">Reminder due</strong><p id="alarm-message"></p></div>
+      <button type="button" id="stop-alarm" data-copy="stopAlarm">Stop alarm</button>
+    </aside>
+  </main>
+</body>
+</html>
