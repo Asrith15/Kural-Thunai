@@ -17,14 +17,19 @@ export async function voiceRequest(route, request, body, json, response) {
   const language = Object.hasOwn(locales, langHeader) ? locales[langHeader] : undefined
   if (route === '/api/transcribe') {
     const mime = request.headers['content-type']?.split(';')[0].toLowerCase()
-    if (!language || !Object.hasOwn(formats, mime) || !body.length) return json(response, 400, {})
-    const form = new FormData()
-    form.set('file', new Blob([body], { type: mime }), `recording.${formats[mime]}`)
-    form.set('language_code', language)
-    form.set('model', 'saaras:v4')
-    form.set('mode', 'transcribe')
-    const data = await sarvam('speech-to-text', form)
-    return json(response, 200, { transcript: typeof data.transcript === 'string' ? data.transcript.trim().slice(0, 400) : '' })
+    if (!language || !Object.hasOwn(formats, mime) || !body.length) return json(response, 400, { error: 'Invalid language or format' })
+    try {
+      const form = new FormData()
+      form.set('file', new Blob([body], { type: mime }), `recording.${formats[mime]}`)
+      form.set('language_code', language)
+      form.set('model', 'saaras:v4')
+      form.set('mode', 'transcribe')
+      const data = await sarvam('speech-to-text', form)
+      return json(response, 200, { transcript: typeof data.transcript === 'string' ? data.transcript.trim().slice(0, 400) : '' })
+    } catch (error) {
+      console.error('Transcription error for language:', language, error)
+      return json(response, 502, { error: 'Transcription failed' })
+    }
   }
   const { text, language: lang } = JSON.parse(body.toString())
   if (!Object.hasOwn(locales, lang) || typeof text !== 'string' || !text.trim() || text.length > 2500) return json(response, 400, {})

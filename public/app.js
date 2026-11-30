@@ -290,7 +290,10 @@ function listen() {
   debug.failure = ''
   statusKey = ''
   const format = captureFormat()
-  if (sarvamEnabled && format && navigator.mediaDevices?.getUserMedia) {
+  // For Tamil, prefer Sarvam API over browser speech recognition
+  // Browser's native speech recognition has very limited Tamil support
+  if ((sarvamEnabled && format && navigator.mediaDevices?.getUserMedia) ||
+      (state.language === 'ta' && format && navigator.mediaDevices?.getUserMedia)) {
     record(format)
     return
   }
